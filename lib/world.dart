@@ -503,11 +503,12 @@ class Hall {
     // The face artwork, a hair above the body's top face.
     card.add(_mesh(cardFaceQuad(cardW, cardH), faceMat)
       ..position = vm.Vector3(0, cardT + 0.0004, 0));
-    // A soft ring around the card, shown while hovered or focused.
+    // A soft ring around the card, shown while hovered or focused. It sits on
+    // the face artwork, so it takes the layer above the face.
     final ringMat = UnlitMaterial()
       ..setBaseColor(const Rgba(0.56, 0.88, 1.0, 0.6))
       ..alphaMode = AlphaMode.blend
-      ..depthLayer = 1;
+      ..depthLayer = 2;
     final ring = _mesh(
       roundedRectRing(cardW + 0.014, cardH + 0.014, 0.014, segments: 40),
       ringMat,
@@ -543,6 +544,9 @@ class Hall {
     mat
       ..setBaseColor(const Rgba(1, 1, 1))
       ..roughnessFactor = kind == 'business' ? 0.3 : 0.2
+      // The artwork lies a hair above the card body: the layer keeps the face
+      // in front of the body at every distance instead of z-fighting.
+      ..depthLayer = 1
       ..metallicFactor = kind == 'business' ? 0.55 : 0.04;
     return mat;
   }

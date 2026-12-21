@@ -62,4 +62,36 @@ void main() {
     expect(find.text('Concierge'), findsOneWidget);
     expect(find.textContaining('From: Equity'), findsWidgets);
   });
+
+  testWidgets('the overlay survives a zero-sized first frame', (tester) async {
+    // Android reports a 0x0 surface for the first frames: the overlay's
+    // width-derived constraints must not go negative.
+    tester.view.physicalSize = const Size(0, 0);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final controller = BankController(
+      market: const MarketData(
+        code: 'ca',
+        name: 'Canada',
+        currency: 'CAD',
+        tagline: 'Watch Your Loonie Rise',
+        disclosures: 'Loon8 is a demonstration bank.',
+        appUrl: '',
+        appStoreUrl: '',
+      ),
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BankScreen(
+          controller: controller,
+          stage: const ColoredBox(color: Color(0xFFE9F1F8)),
+        ),
+      ),
+    );
+    expect(tester.takeException(), isNull);
+    controller.toggleConcierge();
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
 }

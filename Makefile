@@ -29,7 +29,7 @@ DEFINES = \
         --dart-define=LOON8_APP_STORE_URL='$(call squote,$(APP_STORE_URL))'
 
 .PHONY: help pub-get analyze test format format-check brand grid web build-web \
-        run-web android apk clean
+        run-web android apk run-android install-android clean
 
 help: ## This help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -70,6 +70,14 @@ android: ## Build the debug APK
 	flutter build apk --debug $(DEFINES) --build-name=$(VERSION)
 
 apk: android ## Alias for android
+
+run-android: ## Run the app on the connected Android device or emulator
+	@serial=$$(python3 tool/android.py device) || exit 1; \
+		echo "android: running on $$serial"; \
+		flutter run -d "$$serial" $(DEFINES)
+
+install-android: android ## Install the debug APK on the device and open it
+	@python3 tool/android.py install build/app/outputs/flutter-apk/app-debug.apk
 
 clean: ## Flutter clean
 	flutter clean

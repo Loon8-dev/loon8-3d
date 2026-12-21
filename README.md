@@ -70,6 +70,8 @@ make check        # analyze, then test
 make web          # build the web bundle into build/web
 make run-web      # serve build/web locally
 make android      # build the debug APK
+make run-android  # run on the connected Android device, or the first emulator
+make install-android  # install the debug APK on the device and open it
 make brand        # re-render the Loon8 platform icons from the bundled mark
 ```
 
@@ -86,6 +88,18 @@ Native targets render through Flutter GPU (enabled in each platform runner
 and manifest in this repository) and need Flutter 3.47.6+, which is what
 `flutter_scene` requires. The web target needs no flags: `flutter_scene` ships
 its own WebGL2 backend.
+
+`make run-android` and `make install-android` need `adb` and an Android SDK:
+set `ANDROID_HOME` (or have `adb` on `PATH`). When no device is connected
+they launch the first available emulator with the host GPU, wait for Android
+to boot, and then run or install. The package is `dev.loon8.loon8_3d` and the
+launcher label is `Loon8 3D`.
+
+The emulator must draw through the host GPU: the software modes (swiftshader,
+swangle, guest) crash the emulator when Flutter GPU starts rendering. Set
+`LOON8_EMULATOR_GPU` to override the mode (`host`, `swiftshader_indirect`,
+`swangle_indirect`, `guest`, `auto`, `off`). On a headless host with no GPU,
+run on a real Android device, or use the web target for a software renderer.
 
 ## Layout
 
@@ -107,6 +121,7 @@ assets/env/          the daylight environment panorama
 assets/fonts/        the brand face and its OFL licence
 assets/logos/        the Loon8 logo masters (wordmark, small mark, illustrated coin)
 tool/brand_icons.py  renders every platform icon from the mark
+tool/android.py      finds the Android device, boots the first emulator when none is running
 tool/walk_grid.py    measures the collision grid from the model (Blender)
 hook/build.dart      the flutter_scene asset pipeline hook
 ```

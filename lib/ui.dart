@@ -432,7 +432,10 @@ class _PlaceChips extends StatelessWidget {
       child: Center(
         child: Container(
           constraints: BoxConstraints(
-            maxWidth: MediaQuery.sizeOf(context).width - 24,
+            maxWidth: (MediaQuery.sizeOf(context).width - 24).clamp(
+              0.0,
+              double.infinity,
+            ),
           ),
           padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
           decoration: BoxDecoration(
@@ -579,14 +582,16 @@ class _ConciergePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final c = controller;
     final width = MediaQuery.sizeOf(context).width;
-    final panelWidth = width < 420 ? width - 32 : 380.0;
+    final height = MediaQuery.sizeOf(context).height;
+    final panelWidth =
+        width < 420 ? (width - 32).clamp(0.0, double.infinity) : 380.0;
     return Positioned(
       right: 20,
       top: 84 + MediaQuery.paddingOf(context).top,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: panelWidth,
-          maxHeight: MediaQuery.sizeOf(context).height - 140,
+          maxHeight: (height - 140).clamp(0.0, double.infinity),
         ),
         child: Material(
           color: const Color(0xF5FFFFFF),
