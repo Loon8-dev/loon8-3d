@@ -1,0 +1,35 @@
+{
+    "name": "Loon8 3D",
+    "short_name": "Loon8",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0A0F18",
+    "theme_color": "#D4A63A",
+    "description": "The Loon8 bank as a hall you can walk: a lobby, Personal Banking and Business Banking, with Earn, Equity and Business Earn shown as you walk up to each desk.",
+    "orientation": "any",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

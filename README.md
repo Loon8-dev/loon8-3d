@@ -1,0 +1,115 @@
+# loon8-3d
+
+The Loon8 bank as a place you walk into, as a native Flutter app on
+`flutter_scene`. It is the native counterpart of `loon8-w3d` (the three.js
+web build): the same futuristic branch interior, the same two consulting
+desks with their product cards, the same guide, menu tree and concierge -
+running on the GPU in Flutter, on Android, iOS, web, macOS, Windows and Linux.
+
+## What it is
+
+A bright, walkable branch hall built from a glTF model of the futuristic
+interior: a circular white reception island on a raised LED-edged disc under a
+curved canopy, a teal feature wall with a rounded gradient screen, shell
+chairs on chrome pedestals, columnar evergreens in white planters, and a
+hex-tiled floor. The model's three numbered self-service kiosks are removed:
+the west bay holds the Personal Banking desk (Earn and Equity), the east bay
+the Business Banking desk (Business Earn), and the centre bay is the open
+entrance corridor.
+
+The cards are the public site's design at 2x life size, standing upright on
+the desks. They are clickable: a hover rings a card, a click selects the
+product and zooms the camera onto it, the other card dims, and the menu
+follows the tree (the Lobby offers both desks and Help; once a desk is chosen
+the other desk leaves the menu and only that desk's cards join it).
+
+The overlay is real Flutter: the head-up bar, the hero with the market
+tagline, the room panel, the place chips, the touch walk controls, the
+concierge and the text guide, with semantics for screen readers. The whole
+bank is also written out in the guide, reachable from "Read as text".
+
+## What is ported from loon8-w3d
+
+- The hall model (`assets/models/bank.glb`) with its photographed textures
+  (`assets/banktex/`), bound by material name and tiled where the UVs run
+  past one; the third-party brand panels are redrawn with the Loon8 mark.
+- The lighting: the daylight environment (`assets/env/outside.jpg`), a
+  hemisphere fill, a shadow-casting key sun and its back light, five ceiling
+  area lights, a restrained exponential fog.
+- The finishing pass: ambient occlusion, bloom and SMAA, with ACES tone
+  mapping and the same exposure.
+- The smoothing: creased normals at 60 degrees on the chairs, chrome, glass,
+  joinery and walls, recomputed here from the model's own vertices.
+- The walk: the same floor-plane controller, eye height, field of view,
+  easing, collision grid and per-station camera poses (including the
+  walk-back fix that restores standing height and the wide field of view).
+- The menu tree, the guide copy, the concierge's intent map and word-overlap
+  fallback, and the market data substitution.
+
+## Places in the bank
+
+| Place | What it shows |
+|---|---|
+| Lobby | The futuristic branch interior: the circular reception island, the teal feature screen, shell chairs and the hex-tiled floor |
+| Personal Banking | The west desk in the south bay, carrying the Earn and Equity cards, with its name on the wall behind it |
+| Business Banking | The east desk in the south bay, carrying the Business Earn card, with its name on the wall behind it |
+| Earn | The Earn card on the Personal desk: violet-to-cyan face, the Loon8 wordmark, the chip, the masked number and expiry |
+| Equity | The Equity card beside it: sunset coral to warm magenta |
+| Business Earn | The Business Earn card on the Business desk: brushed silver with dark ink |
+| Help | The reception island: the frequently asked questions, and where to reach a person |
+| Open an account | The exit into the customer app |
+
+## Build and run
+
+```
+make pub-get      # flutter pub get
+make analyze      # flutter analyze
+make test         # unit and widget tests
+make check        # analyze, then test
+make web          # build the web bundle into build/web
+make run-web      # serve build/web locally
+make android      # build the debug APK
+make brand        # re-render the Loon8 platform icons from the bundled mark
+```
+
+Market data is deployment data, never source: pass `LOON8_MARKETS` (a JSON
+list of `{ code, name, currency, tagline, disclosures }`), `LOON8_MARKET`,
+`LOON8_APP_URL` and `LOON8_APP_STORE_URL` to the build.
+
+```
+LOON8_MARKETS='[{"code":"CA","name":"Canada","currency":"CAD","tagline":"Watch Your Loonie Rise","disclosures":"Loon8 is a demonstration bank."}]' \
+LOON8_MARKET=ca make web
+```
+
+Native targets render through Flutter GPU (enabled in each platform runner
+and manifest in this repository) and need Flutter 3.47.6+, which is what
+`flutter_scene` requires. The web build needs no flags: `flutter_scene` ships
+its own WebGL2 backend.
+
+## Layout
+
+```
+lib/main.dart        the app: hosts the SceneView, camera, gestures, keys
+lib/world.dart       the hall: model load, dressing, lights, post, desks, cards, picking
+lib/geometry.dart    procedural geometry: rounded prisms, card face, focus ring, sign
+lib/art.dart         the painted card faces and brand signs
+lib/stations.dart    the guide: stations, poses, menu tree, walk grid
+lib/walk.dart        the walk controller and pose easing
+lib/concierge.dart   the grounded concierge and its intent map
+lib/bank.dart        the app controller: stations, walk, menu, concierge
+lib/ui.dart          the overlay: HUD, hero, panel, chips, concierge, guide
+lib/market.dart      the build-time market data
+lib/theme.dart       the palette
+assets/models/       the branch interior model (glTF)
+assets/banktex/      the model's photographed textures
+assets/env/          the daylight environment panorama
+assets/fonts/        the brand face and its OFL licence
+assets/logos/        the two Loon8 logo masters (wordmark and mark)
+tool/brand_icons.py  renders every platform icon from the mark
+hook/build.dart      the flutter_scene asset pipeline hook
+```
+
+## Licence
+
+Apache-2.0. The Loon8 logos and typeface ship under their own terms beside
+them (`assets/fonts/OFL.txt`).

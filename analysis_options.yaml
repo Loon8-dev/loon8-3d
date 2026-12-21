@@ -1,0 +1,25 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Loon8:3D
+# SPDX-License-Identifier: Apache-2.0
+
+include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_literals_to_create_immutables: true
+    avoid_print: true
+
+analyzer:
+  exclude:
+    - build/**
+    - .dart_tool/**
+    - web/**
+    - android/**
+    - ios/**
+    - macos/**
+    - linux/**
+    - windows/**
+    - hook/**
+    - flutter_scene_generated/**

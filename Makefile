@@ -1,0 +1,69 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Loon8:3D
+# SPDX-License-Identifier: Apache-2.0
+
+# Makefile - loon8-3d
+#
+# The walkable Loon8 bank as a native Flutter app on flutter_scene: the hall,
+# the two desks and their product cards, the menu tree and the concierge, on
+# Android, iOS, web, macOS, Windows and Linux. Native rendering needs Flutter
+# GPU, which is enabled on the platform by the shipped config; web needs
+# nothing.
+
+SHELL := /bin/bash
+VERSION ?= $(shell cat VERSION 2>/dev/null | tr -d '[:space:]')
+WEB_PORT ?= 4300
+APP_URL ?=
+APP_STORE_URL ?=
+
+# Market data is deployment data: pass the records in LOON8_MARKETS, or set
+# them once in the environment of the shell that runs make.
+DEFINES = \
+	--dart-define=LOON8_MARKETS=$(LOON8_MARKETS) \
+	--dart-define=LOON8_MARKET=$(or $(LOON8_MARKET),ca) \
+	--dart-define=LOON8_APP_URL=$(APP_URL) \
+	--dart-define=LOON8_APP_STORE_URL=$(APP_STORE_URL)
+
+.PHONY: help pub-get analyze test format format-check brand web build-web run-web \
+        android apk build-runner clean
+
+help: ## This help
+	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  %-12s %s\n", $$1, $$2}'
+
+pub-get: ## Resolve dependencies
+	flutter pub get
+
+analyze: ## flutter analyze
+	flutter analyze
+
+test: ## Unit and widget tests
+	flutter test
+
+format: ## dart format
+	dart format lib test
+
+format-check: ## Fail when formatting drifts
+	dart format --set-exit-if-changed lib test
+
+check: analyze test ## Analyze, then test
+
+brand: ## Re-render the Loon8 launcher and app icons from the bundled mark
+	python3 tool/brand_icons.py
+
+web: ## Build the web bundle into build/web
+	flutter build web --release $(DEFINES) --build-name=$(VERSION)
+
+build-web: web ## Alias for web
+
+run-web: ## Serve build/web locally on http://localhost:$(WEB_PORT)
+	@cd build/web && python3 -m http.server $(WEB_PORT)
+
+android: ## Build the debug APK
+	flutter build apk --debug $(DEFINES) --build-name=$(VERSION)
+
+apk: android ## Alias for android
+
+clean: ## Flutter clean
+	flutter clean

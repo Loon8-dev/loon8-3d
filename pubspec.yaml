@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Copyright Logically Magic Inc. <hello@logicallymagic.com>
+# SPDX-FileCopyrightText: Copyright Hamid Jahanzad <Hamid@Jahanzad.com>
+# SPDX-FileCopyrightText: Copyright Contributors to the Loon8:3D
+# SPDX-License-Identifier: Apache-2.0
+
+name: loon8_3d
+description: "The Loon8 3D bank: the walkable branch hall, a native Flutter app."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  flutter_scene: ^0.25.1
+  flutter_svg: ^2.6.0
+  vector_math: ^2.4.4
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - flutter_scene_generated/
+    - path: flutter_scene_generated/metal_ios/
+      platforms:
+        - ios
+    - path: flutter_scene_generated/metal_desktop/
+      platforms:
+        - macos
+    - path: flutter_scene_generated/opengl_es_vulkan/
+      platforms:
+        - android
+        - linux
+        - windows
+    - path: flutter_scene_generated/opengl_es/
+      platforms:
+        - web
+    - assets/logos/
+    - assets/models/
+    - assets/banktex/
+    - assets/env/
+  fonts:
+    # The brand typeface ships with the bundle: the app never fetches a font at
+    # runtime. SIL Open Font License text sits beside the files.
+    - family: Loon8
+      fonts:
+        - asset: assets/fonts/Loon8-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Loon8-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Loon8-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Loon8-Bold.ttf
+          weight: 700
