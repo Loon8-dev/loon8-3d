@@ -14,6 +14,7 @@
 SHELL := /bin/bash
 VERSION ?= $(shell cat VERSION 2>/dev/null | tr -d '[:space:]')
 WEB_PORT ?= 4300
+BLENDER ?= blender
 APP_URL ?=
 APP_STORE_URL ?=
 
@@ -25,8 +26,8 @@ DEFINES = \
 	--dart-define=LOON8_APP_URL=$(APP_URL) \
 	--dart-define=LOON8_APP_STORE_URL=$(APP_STORE_URL)
 
-.PHONY: help pub-get analyze test format format-check brand web build-web run-web \
-        android apk build-runner clean
+.PHONY: help pub-get analyze test format format-check brand grid web build-web \
+        run-web android apk clean
 
 help: ## This help
 	@grep -hE '^[a-z-]+:.*?## ' $(MAKEFILE_LIST) | \

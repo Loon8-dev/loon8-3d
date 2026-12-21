@@ -9,16 +9,16 @@ running on the GPU in Flutter, on Android, iOS, web, macOS, Windows and Linux.
 ## What it is
 
 A bright, walkable branch hall built from a glTF model of the futuristic
-interior: a circular white reception island on a raised LED-edged disc under a
-curved canopy, a teal feature wall with a rounded gradient screen, shell
-chairs on chrome pedestals, columnar evergreens in white planters, and a
-hex-tiled floor. The model's three numbered self-service kiosks are removed:
-the west bay holds the Personal Banking desk (Earn and Equity), the east bay
-the Business Banking desk (Business Earn), and the centre bay is the open
-entrance corridor.
+interior: the reception island with its LED-edged disc and feature screen,
+the three consulting desks in the south bays with their monitors and
+keyboards, shell chairs on chrome pedestals, columnar evergreens in white
+planters, and a hex-tiled floor. The hall is the model's own; the app adds
+only the product cards on the desks and the two desk names on the wall behind
+them - Personal Banking in the west bay (Earn and Equity) and Business
+Banking in the east bay (Business Earn).
 
 The cards are the public site's design at 2x life size, standing upright on
-the desks. They are clickable: a hover rings a card, a click selects the
+the model's desk tops. They are clickable: a hover rings a card, a click selects the
 product and zooms the camera onto it, the other card dims, and the menu
 follows the tree (the Lobby offers both desks and Help; once a desk is chosen
 the other desk leaves the menu and only that desk's cards join it).
@@ -51,8 +51,8 @@ bank is also written out in the guide, reachable from "Read as text".
 | Place | What it shows |
 |---|---|
 | Lobby | The futuristic branch interior: the circular reception island, the teal feature screen, shell chairs and the hex-tiled floor |
-| Personal Banking | The west desk in the south bay, carrying the Earn and Equity cards, with its name on the wall behind it |
-| Business Banking | The east desk in the south bay, carrying the Business Earn card, with its name on the wall behind it |
+| Personal Banking | The west desk in the south bay: the model's consultation desk with the Earn and Equity cards on its top and the desk's name on the wall behind it |
+| Business Banking | The east desk in the south bay: the model's consultation desk with the Business Earn card on its top and the desk's name on the wall behind it |
 | Earn | The Earn card on the Personal desk: violet-to-cyan face, the Loon8 wordmark, the chip, the masked number and expiry |
 | Equity | The Equity card beside it: sunset coral to warm magenta |
 | Business Earn | The Business Earn card on the Business desk: brushed silver with dark ink |
@@ -90,8 +90,8 @@ its own WebGL2 backend.
 
 ```
 lib/main.dart        the app: hosts the SceneView, camera, gestures, keys
-lib/world.dart       the hall: model load, dressing, lights, post, desks, cards, picking
-lib/geometry.dart    procedural geometry: rounded prisms, card face, focus ring, sign
+lib/world.dart       the hall: model load, dressing, lights, post, cards, signs, picking
+lib/geometry.dart    procedural geometry: card body, face, focus ring, sign
 lib/art.dart         the painted card faces and brand signs
 lib/stations.dart    the guide: stations, poses, menu tree, walk grid
 lib/walk.dart        the walk controller and pose easing
@@ -106,6 +106,7 @@ assets/env/          the daylight environment panorama
 assets/fonts/        the brand face and its OFL licence
 assets/logos/        the two Loon8 logo masters (wordmark and mark)
 tool/brand_icons.py  renders every platform icon from the mark
+tool/walk_grid.py    measures the collision grid from the model (Blender)
 hook/build.dart      the flutter_scene asset pipeline hook
 ```
 

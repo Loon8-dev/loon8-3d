@@ -56,6 +56,8 @@ class Hall {
       roughnessMap: 'chair_Roughness.jpg',
     ),
     'wall': _MatSpec(diffuse: 'wall_diffuse.jpg', emissive: 'wall_illuminate.jpg'),
+    // A Blender export can duplicate the wall material as `wall.001`.
+    'wall.001': _MatSpec(diffuse: 'wall_diffuse.jpg', emissive: 'wall_illuminate.jpg'),
     'plastic_gray': _MatSpec(diffuse: 'floor.jpg'),
     'Glass_for_screen_2': _MatSpec(diffuse: 'monitir.jpg', emissive: 'monitir.jpg'),
     'keyboard': _MatSpec(diffuse: 'Keyboard.jpg', emissive: 'Keyboard.jpg'),
@@ -76,28 +78,13 @@ class Hall {
   static const Set<String> _smoothMaterials = {
     'chair', 'metall', 'Chrome', 'plastic_white', 'plastic_white_2',
     'plastic_white_logo', 'plastic_blue', 'plastic_blue_2', 'glass',
-    'Glass_for_screen_2', 'wall',
+    'Glass_for_screen_2', 'wall', 'wall.001',
   };
 
-  /// The model's kiosk nodes, hidden: the west bay holds the Personal desk,
-  /// the east the Business desk, the centre bay the entrance corridor.
-  static const Set<String> _kioskParts = {
-    'bank_part_134', 'bank_part_196', 'bank_part_280',
-    'bank_part_124', 'bank_part_180', 'bank_part_262',
-    'bank_part_125', 'bank_part_181', 'bank_part_263',
-    'bank_part_126', 'bank_part_182', 'bank_part_264',
-    'bank_part_127', 'bank_part_183', 'bank_part_265',
-    'bank_part_128', 'bank_part_185', 'bank_part_266',
-    'bank_part_129', 'bank_part_186', 'bank_part_267',
-    'bank_part_133', 'bank_part_195', 'bank_part_279',
-    'Cylinder001', 'Cylinder002', 'Cylinder003',
-    'bank_part_170', 'bank_part_177', 'bank_part_179',
-    'bank_part_202', 'bank_part_203', 'bank_part_204',
-    'bank_part_189', 'bank_part_190', 'bank_part_193',
-  };
-
-  /// The model's height to the ceiling, from its bounds.
-  static const double ceiling = 4.2;
+  /// Nothing in the model is hidden: the desks, the chairs, the island and
+  /// the room are the model's own. Empty, kept so a node can be hidden here
+  /// later without touching the load path.
+  static const Set<String> _hiddenParts = <String>{};
 
   // Cached textures by key so the shared sets are loaded once.
   final Map<String, Texture2D> _tex = {};
@@ -214,7 +201,7 @@ class Hall {
     root.name = 'bank';
     await _dressBank(root);
     for (final o in _subtree(root)) {
-      if (_kioskParts.contains(o.name)) o.visible = false;
+      if (_hiddenParts.contains(o.name)) o.visible = false;
     }
     scene.add(root);
     model = root;
@@ -447,47 +434,95 @@ class Hall {
   }
 
   // ── Brand fixtures ────────────────────────────────────────────────────
+  // Only two things are the app's, not the model's: the product cards on the
+  // desks and the two desk names on the wall behind them. The desks, the
+  // island, the chairs, the walls and the signs' backdrop are the model's.
 
-  late PhysicallyBasedMaterial _whiteLacquer;
-  late PhysicallyBasedMaterial _solidSurface;
-  late UnlitMaterial _ledBlue;
-  late PhysicallyBasedMaterial _glassPane;
-  late PhysicallyBasedMaterial _plaster;
   late PhysicallyBasedMaterial _cardBodyDark;
   late PhysicallyBasedMaterial _cardBodyLight;
   late PhysicallyBasedMaterial _cardFaceEarn;
   late PhysicallyBasedMaterial _cardFaceEquity;
   late PhysicallyBasedMaterial _cardFaceBusiness;
 
+  // The model's desk top: the flat top at 1.09 m, free strip in front of the
+  // monitor (the monitor occupies z 8.87..9.41). The cards stand at z 8.79.
+  static const double _deskTopY = 1.09;
+  static const double _cardZ = 8.79;
+  static const double _cardW = 0.36; // 2x life size: 360 mm x 227 mm.
+  static const double _cardH = _cardW / 1.586;
+  static const double _cardT = 0.003;
+
   Future<void> _buildFixtures() async {
-    _whiteLacquer = _pbr(0xf7fafb, roughness: 0.18, metalness: 0.0);
-    _solidSurface = _pbr(0xfdfefe, roughness: 0.14, metalness: 0.0);
-    _ledBlue = UnlitMaterial()..setBaseColor(_rgba(0x63e6f2));
-    _glassPane = _pbr(0xd9f3fb, roughness: 0.02, metalness: 0.0)
-      ..alphaMode = AlphaMode.blend
-      ..doubleSided = true;
-    _plaster = _pbr(0xf6fafb, roughness: 0.82, metalness: 0.0);
     _cardBodyDark = _pbr(0x24222c, roughness: 0.34, metalness: 0.08);
     _cardBodyLight = _pbr(0xd9dfe7, roughness: 0.34, metalness: 0.85);
-
     _cardFaceEarn = await _cardFaceMaterial('earn');
     _cardFaceEquity = await _cardFaceMaterial('equity');
     _cardFaceBusiness = await _cardFaceMaterial('business');
 
-    await _desk(-3.74, 9.15, 'Personal Banking', const ['earn', 'equity']);
-    await _desk(4.27, 9.15, 'Business Banking', const ['business']);
+    // Personal Banking (west bay): Earn and Equity, side by side.
+    await _card('earn', -4.06, _cardZ, 'earn');
+    await _card('equity', -3.58, _cardZ, 'equity');
+    // Business Banking (east bay): Business Earn.
+    await _card('business', 4.42, _cardZ, 'business-earn');
 
     // Each desk's name, large on the south wall behind it.
-    await _sign('Personal Banking', 3.1, 0.44, -3.74, 2.2, 11.08, _rgba(0x1d4a54));
-    await _sign('Business Banking', 3.1, 0.44, 4.27, 2.2, 11.08, _rgba(0x1d4a54));
+    await _sign('Personal Banking', 3.1, 0.44, -3.98, 2.2, 11.08, _rgba(0x1d4a54));
+    await _sign('Business Banking', 3.1, 0.44, 4.05, 2.2, 11.08, _rgba(0x1d4a54));
+  }
 
-    // Close the model's open back-right corner with plain white walls.
-    _box(5.6, ceiling, 0.3, _plaster, 7.9, ceiling / 2, -11.7);
-    _box(0.3, ceiling, 6.2, _plaster, 10.45, ceiling / 2, -8.7);
+  /// One Loon8 card on a desk: the thin rounded slab, the face artwork and
+  /// the focus ring, standing upright and leaned back 8 degrees.
+  Future<void> _card(String kind, double x, double z, String station) async {
+    const cardW = _cardW;
+    const cardH = _cardH;
+    const cardT = _cardT;
+    final card = Node(name: 'card:$station');
+    final PhysicallyBasedMaterial bodyMat =
+        kind == 'business' ? _cardBodyLight : _cardBodyDark;
+    final PhysicallyBasedMaterial faceMat = kind == 'earn'
+        ? _cardFaceEarn
+        : kind == 'equity'
+            ? _cardFaceEquity
+            : _cardFaceBusiness;
 
-    // The entrance wall carries the wordmark and the one action.
-    await _sign('LOON8', 2.6, 0.62, 0.6, 3.4, 11.1, _rgba(0xb8892a));
-    await _sign('Open an account', 2.4, 0.44, 0.6, 2.7, 11.09, _rgba(0x1d4a54));
+    // The card body: a thin rounded slab lying in XZ, top face at y = T.
+    card.add(_mesh(
+      roundedRectPrism(cardW, cardH, cardW * 0.075, cardT, segments: 28),
+      bodyMat,
+    ));
+    // The face artwork, a hair above the body's top face.
+    card.add(_mesh(cardFaceQuad(cardW, cardH), faceMat)
+      ..position = vm.Vector3(0, cardT + 0.0004, 0));
+    // A soft ring around the card, shown while hovered or focused.
+    final ringMat = UnlitMaterial()
+      ..setBaseColor(const Rgba(0.56, 0.88, 1.0, 0.6))
+      ..alphaMode = AlphaMode.blend
+      ..depthLayer = 1;
+    final ring = _mesh(
+      roundedRectRing(cardW + 0.014, cardH + 0.014, 0.014, segments: 40),
+      ringMat,
+    )..position = vm.Vector3(0, cardT + 0.0007, 0);
+    ring.visible = false;
+    card.add(ring);
+
+    // Stand the card upright on the model's desk top, face to the visitor,
+    // leaning back 8 degrees: its bottom edge rests on the top at y = 1.09.
+    final centreY = _deskTopY + cardH / 2;
+    card
+      ..position = vm.Vector3(x, centreY, z)
+      ..rotation = vm.Quaternion.axisAngle(vm.Vector3(1, 0, 0), -math.pi / 2 - 0.14);
+
+    fixtures.add(card);
+    cards[station] = CardEntry(
+      station: station,
+      node: card,
+      ring: ring,
+      ringMaterial: ringMat,
+      face: faceMat,
+      body: bodyMat,
+      faceBase: faceMat.baseColorFactor.clone(),
+      bodyBase: bodyMat.baseColorFactor.clone(),
+    );
   }
 
   Future<PhysicallyBasedMaterial> _cardFaceMaterial(String kind) async {
@@ -500,109 +535,6 @@ class Hall {
       ..roughnessFactor = kind == 'business' ? 0.3 : 0.2
       ..metallicFactor = kind == 'business' ? 0.55 : 0.04;
     return mat;
-  }
-
-  Future<void> _desk(double x, double z, String label, List<String> cases) async {
-    final desk = Node(name: 'desk:$label');
-    // Rounded desk: white lacquer body, solid-surface top, teal LED reveal.
-    desk.add(_mesh(roundedRectPrism(1.96, 0.78, 0.26, 0.72, segments: 40), _whiteLacquer)
-      ..position = vm.Vector3(0, 0.02, 0));
-    desk.add(_mesh(roundedRectPrism(2.06, 0.88, 0.3, 0.045, segments: 48), _solidSurface)
-      ..position = vm.Vector3(0, 0.74, 0));
-    desk.add(_mesh(roundedRectPrism(1.94, 0.76, 0.25, 0.018, segments: 40), _ledBlue)
-      ..position = vm.Vector3(0, 0.725, 0));
-
-    // The desk's name, on the visitor's side, readable as you walk up.
-    final plaqueTex = await signTexture(label, 1.02, 0.19, _uiColor(_rgba(0x1d4a54)));
-    final plaque = Node(name: 'plaque:$label')
-      ..addComponent(MeshComponent(
-        Mesh(
-          signQuad(1.02, 0.19),
-          UnlitMaterial(colorTexture: plaqueTex)
-            ..alphaMode = AlphaMode.blend
-            ..displayReferred = true,
-        ),
-      ))
-      ..position = vm.Vector3(0, 0.4, -0.395);
-    plaque.rotation = vm.Quaternion.axisAngle(vm.Vector3(0, 1, 0), math.pi);
-    desk.add(plaque);
-
-    final n = cases.length;
-    const cardW = 0.36; // 2x life size: 360 mm x 227 mm, 3 mm thick.
-    const cardH = cardW / 1.586;
-    const cardT = 0.003;
-    for (var i = 0; i < n; i++) {
-      final kind = cases[i];
-      final station = kind == 'business' ? 'business-earn' : kind;
-      final cx = n == 1 ? 0.0 : (i == 0 ? -0.44 : 0.44);
-
-      final card = Node(name: 'card:$station');
-      final PhysicallyBasedMaterial bodyMat =
-          kind == 'business' ? _cardBodyLight : _cardBodyDark;
-      final PhysicallyBasedMaterial faceMat = kind == 'earn'
-          ? _cardFaceEarn
-          : kind == 'equity'
-              ? _cardFaceEquity
-              : _cardFaceBusiness;
-
-      // The card body: a thin rounded slab lying in XZ, top face at y = T.
-      final body = _mesh(roundedRectPrism(cardW, cardH, cardW * 0.075, cardT, segments: 28), bodyMat);
-      card.add(body);
-
-      // The face artwork, a hair above the body's top face.
-      final face = _mesh(cardFaceQuad(cardW, cardH), faceMat)
-        ..position = vm.Vector3(0, cardT + 0.0004, 0);
-      card.add(face);
-
-      // A soft ring around the card, shown while hovered or focused.
-      final ringMat = UnlitMaterial()
-        ..setBaseColor(const Rgba(0.56, 0.88, 1.0, 0.6))
-        ..alphaMode = AlphaMode.blend
-        ..depthLayer = 1;
-      final ring = _mesh(roundedRectRing(cardW + 0.014, cardH + 0.014, 0.014, segments: 40), ringMat)
-        ..position = vm.Vector3(0, cardT + 0.0007, 0);
-      ring.visible = false;
-      card.add(ring);
-
-      // Stand the card upright on the desk, face to the visitor, leaning
-      // back 8 degrees. Rotate about X by -90 - 0.14 degrees.
-      card
-        ..position = vm.Vector3(cx, 0.79 + cardH / 2, 0.08)
-        ..rotation = vm.Quaternion.axisAngle(vm.Vector3(1, 0, 0), -math.pi / 2 - 0.14);
-      // No yaw fan: the card stands square to the visitor.
-
-      desk.add(card);
-      cards[station] = CardEntry(
-        station: station,
-        node: card,
-        ring: ring,
-        ringMaterial: ringMat,
-        face: faceMat,
-        body: bodyMat,
-        faceBase: faceMat.baseColorFactor.clone(),
-        bodyBase: bodyMat.baseColorFactor.clone(),
-      );
-
-      // A slim clear back-stop behind the card so it reads as propped.
-      final stop = Node(name: 'backstop:$station')
-        ..addComponent(MeshComponent(
-          Mesh(CuboidGeometry(vm.Vector3(0.05, 0.14, 0.008)), _glassPane),
-        ))
-        ..position = vm.Vector3(cx, 0.87, 0.2)
-        ..rotation = vm.Quaternion.axisAngle(vm.Vector3(1, 0, 0), 0.16);
-      desk.add(stop);
-    }
-
-    // A soft key light so the card plastic reads with a sheen.
-    final spot = PointLight(
-      color: _srgb(0xf2fdff).toLinearRgb(),
-      intensity: 2.2,
-      range: 2.8,
-    );
-    desk.addComponent(PointLightComponent(spot));
-
-    desk.position = vm.Vector3(x, 0, z);
-    fixtures.add(desk);
   }
 
   Future<void> _sign(String text, double width, double height, double x,
@@ -620,13 +552,6 @@ class Hall {
 
   Node _mesh(Geometry geometry, Material material) =>
       Node(mesh: Mesh(geometry, material));
-
-  Node _box(double w, double h, double d, Material mat, double x, double y, double z) {
-    final node = _mesh(CuboidGeometry(vm.Vector3(w, h, d)), mat)
-      ..position = vm.Vector3(x, y, z);
-    fixtures.add(node);
-    return node;
-  }
 
   // ── Focus, hover and picking ──────────────────────────────────────────
 

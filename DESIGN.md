@@ -15,14 +15,15 @@ the native companion of `loon8-app` (the customer app).
   with semantics, not HTML.
 - **The hall is the model.** The branch interior is a glTF model whose
   materials arrive named; the photographed textures are bound by material
-  name and tiled where the UVs run past one. The three numbered kiosks and the
-  centre-bay chairs are hidden; the model's waiting chairs in both south bays
-  stay.
+  name and tiled where the UVs run past one. Everything the visitor walks
+  around is the model's own: the island, the desks, the chairs, the walls,
+  the plants and the screens. The app adds only the product cards and the
+  two wall signs.
 - **Two desks in the south bays.** West: Personal Banking (Earn, Equity).
-  East: Business Banking (Business Earn). The centre bay is the entrance
-  corridor. Each desk is a rounded white slab, a solid-surface top, a teal
-  LED reveal, a name plaque on the visitor's side and its name on the wall
-  behind it.
+  East: Business Banking (Business Earn). Each is the model's consultation
+  desk (a white counter with a monitor and keyboard on top); the desk's
+  name is a wall sign behind it on the south wall. The centre bay is the
+  entrance corridor.
 - **The cards.** Each desk carries its product cards, upright and leaning
   back 8 degrees, 2x life size, painted with the public site's design: the
   ISO 1.586 shape, the 150-degree gradient (violet to cyan for Earn, coral to

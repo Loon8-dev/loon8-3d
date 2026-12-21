@@ -61,7 +61,8 @@ void main() {
       for (final id in ['earn', 'equity', 'business-earn']) {
         final s = all.firstWhere((x) => x.id == id);
         expect(s.pose.fov, lessThan(30), reason: id);
-        expect(s.pose.eye, lessThan(1.2), reason: id);
+        expect(s.pose.eye, greaterThan(1.1), reason: id);
+        expect(s.pose.eye, lessThan(kStandingEye), reason: id);
       }
     });
 
@@ -132,7 +133,7 @@ void main() {
       for (var i = 0; i < 240; i++) {
         w.tick(1 / 60);
       }
-      expect(w.player.eye, closeTo(0.98, 0.02));
+      expect(w.player.eye, closeTo(1.28, 0.02));
       expect(w.player.fov, closeTo(20, 0.5));
       w.walkStep(-0.7);
       expect(w.target.eye, kStandingEye);
