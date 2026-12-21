@@ -100,8 +100,8 @@ List<Station> buildStations({
       short: 'Lobby',
       title: 'A bank you can walk into.',
       paragraphs: [
-        'This is the Loon8 lobby. Personal Banking is on the left and Business '
-            'Banking on the right. Drag to look; walk forward with the wheel or '
+        'This is the Loon8 lobby. Personal Banking is on the right and Business '
+            'Banking on the left. Drag to look; walk forward with the wheel or '
             'W; walk up to a desk and its products appear below.',
         'Loon8 in $market - purchases and balances are kept in $currency. '
             '$disclosures',
@@ -146,11 +146,11 @@ List<Station> buildStations({
         ),
       ],
       pose: Pose(
-        viewX: -3.94,
+        viewX: 4.07,
         viewZ: 6.4,
         eye: 1.62,
         fov: 58,
-        focusX: -3.94,
+        focusX: 4.07,
         focusY: 1.15,
         focusZ: 9.15,
       ),
@@ -185,11 +185,11 @@ List<Station> buildStations({
         ),
       ],
       pose: Pose(
-        viewX: 4.07,
+        viewX: -3.94,
         viewZ: 6.4,
         eye: 1.62,
         fov: 58,
-        focusX: 4.07,
+        focusX: -3.94,
         focusY: 1.15,
         focusZ: 9.15,
       ),
@@ -235,11 +235,11 @@ List<Station> buildStations({
         ),
       ],
       pose: Pose(
-        viewX: -4.06,
+        viewX: 3.95,
         viewZ: 7.2,
         eye: 1.28,
         fov: 20,
-        focusX: -4.06,
+        focusX: 3.95,
         focusY: 1.2035,
         focusZ: 8.79,
       ),
@@ -286,11 +286,11 @@ List<Station> buildStations({
         Fact('Not', 'A debit account, and not the price of the house.'),
       ],
       pose: Pose(
-        viewX: -3.58,
+        viewX: 4.43,
         viewZ: 7.2,
         eye: 1.28,
         fov: 20,
-        focusX: -3.58,
+        focusX: 4.43,
         focusY: 1.2035,
         focusZ: 8.79,
       ),
@@ -323,11 +323,11 @@ List<Station> buildStations({
         ),
       ],
       pose: Pose(
-        viewX: 4.42,
+        viewX: -3.59,
         viewZ: 7.2,
         eye: 1.28,
         fov: 20,
-        focusX: 4.42,
+        focusX: -3.59,
         focusY: 1.2035,
         focusZ: 8.79,
       ),

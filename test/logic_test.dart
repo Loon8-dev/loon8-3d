@@ -182,12 +182,17 @@ void main() {
       expect(w.nearestStation(), isNull);
       // Standing at the Personal desk selects it.
       w.player
-        ..x = -3.74
+        ..x = 4.07
         ..z = 6.4;
       expect(w.nearestStation()?.id, 'personal-banking');
+      // Standing at the Business desk selects it.
+      w.player
+        ..x = -3.94
+        ..z = 6.4;
+      expect(w.nearestStation()?.id, 'business-banking');
       // Standing at a product card pose does not select the product.
       w.player
-        ..x = -4.18
+        ..x = 3.95
         ..z = 7.2;
       expect(w.nearestStation()?.id, 'personal-banking');
     });

@@ -14,8 +14,8 @@ the three consulting desks in the south bays with their monitors and
 keyboards, shell chairs on chrome pedestals, columnar evergreens in white
 planters, and a hex-tiled floor. The hall is the model's own; the app adds
 only the product cards on the desks and the two desk names on the wall behind
-them - Personal Banking in the west bay (Earn and Equity) and Business
-Banking in the east bay (Business Earn).
+them - Personal Banking in the east bay (Earn and Equity) and Business
+Banking in the west bay (Business Earn).
 
 The cards are the public site's design at 2x life size, standing upright on
 the model's desk tops. They are clickable: a hover rings a card, a click selects the
@@ -51,8 +51,8 @@ bank is also written out in the guide, reachable from "Read as text".
 | Place | What it shows |
 |---|---|
 | Lobby | The futuristic branch interior: the circular reception island, the teal feature screen, shell chairs and the hex-tiled floor |
-| Personal Banking | The west desk in the south bay: the model's consultation desk with the Earn and Equity cards on its top and the desk's name on the wall behind it |
-| Business Banking | The east desk in the south bay: the model's consultation desk with the Business Earn card on its top and the desk's name on the wall behind it |
+| Personal Banking | The east desk in the south bay: the model's consultation desk with the Earn and Equity cards on its top and the desk's name on the wall behind it |
+| Business Banking | The west desk in the south bay: the model's consultation desk with the Business Earn card on its top and the desk's name on the wall behind it |
 | Earn | The Earn card on the Personal desk: violet-to-cyan face, the Loon8 wordmark, the chip, the masked number and expiry |
 | Equity | The Equity card beside it: sunset coral to warm magenta |
 | Business Earn | The Business Earn card on the Business desk: brushed silver with dark ink |

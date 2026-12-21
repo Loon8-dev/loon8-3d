@@ -459,15 +459,15 @@ class Hall {
     _cardFaceEquity = await _cardFaceMaterial('equity');
     _cardFaceBusiness = await _cardFaceMaterial('business');
 
-    // Personal Banking (west bay): Earn and Equity, side by side.
-    await _card('earn', -4.06, _cardZ, 'earn');
-    await _card('equity', -3.58, _cardZ, 'equity');
-    // Business Banking (east bay): Business Earn.
-    await _card('business', 4.42, _cardZ, 'business-earn');
+    // Personal Banking (east bay): Earn and Equity, side by side.
+    await _card('earn', 3.95, _cardZ, 'earn');
+    await _card('equity', 4.43, _cardZ, 'equity');
+    // Business Banking (west bay): Business Earn.
+    await _card('business', -3.59, _cardZ, 'business-earn');
 
     // Each desk's name, large on the south wall behind it.
-    await _sign('Personal Banking', 3.1, 0.44, -3.98, 2.2, 11.08, _rgba(0x1d4a54));
-    await _sign('Business Banking', 3.1, 0.44, 4.05, 2.2, 11.08, _rgba(0x1d4a54));
+    await _sign('Personal Banking', 3.1, 0.44, 4.05, 2.2, 11.08, _rgba(0x1d4a54));
+    await _sign('Business Banking', 3.1, 0.44, -3.98, 2.2, 11.08, _rgba(0x1d4a54));
   }
 
   /// One Loon8 card on a desk: the thin rounded slab, the face artwork and

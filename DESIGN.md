@@ -19,8 +19,8 @@ the native companion of `loon8-app` (the customer app).
   around is the model's own: the island, the desks, the chairs, the walls,
   the plants and the screens. The app adds only the product cards and the
   two wall signs.
-- **Two desks in the south bays.** West: Personal Banking (Earn, Equity).
-  East: Business Banking (Business Earn). Each is the model's consultation
+- **Two desks in the south bays.** East: Personal Banking (Earn, Equity).
+  West: Business Banking (Business Earn). Each is the model's consultation
   desk (a white counter with a monitor and keyboard on top); the desk's
   name is a wall sign behind it on the south wall. The centre bay is the
   entrance corridor.
