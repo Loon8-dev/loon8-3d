@@ -22,10 +22,12 @@ product and zooms the camera onto it, the other card dims, and the menu
 follows the tree (the Lobby offers both desks and Help; once a desk is chosen
 the other desk leaves the menu and only that desk's cards join it).
 
-The overlay is real Flutter: the head-up bar, the hero with the market
-tagline, the room panel, the place chips, the touch walk controls, the
-concierge and the text guide, with semantics for screen readers. The whole
-bank is also written out in the guide, reachable from "Read as text".
+The overlay is real Flutter: the head-up bar with the Loon8 wordmark, the
+hero (the illustrated coin, the market tagline in the brand face, the
+walking guidance and the market line), the room panel, the place chips, the
+touch walk controls, the concierge and the text guide, with semantics for
+screen readers. The whole bank is also written out in the guide, reachable
+from "Read as text".
 
 ## What the hall is built from
 
@@ -103,7 +105,7 @@ assets/models/       the branch interior model (glTF)
 assets/banktex/      the model's photographed textures
 assets/env/          the daylight environment panorama
 assets/fonts/        the brand face and its OFL licence
-assets/logos/        the two Loon8 logo masters (wordmark and mark)
+assets/logos/        the Loon8 logo masters (wordmark, small mark, illustrated coin)
 tool/brand_icons.py  renders every platform icon from the mark
 tool/walk_grid.py    measures the collision grid from the model (Blender)
 hook/build.dart      the flutter_scene asset pipeline hook

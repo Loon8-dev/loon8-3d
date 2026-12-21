@@ -79,8 +79,10 @@ read and walks the camera there. It never computes a limit: a question about
 
 ## 5. Markets and pages
 
-The market record sets the hero title, the market line and the disclosures.
-An empty tagline falls back to the brand name. The app has no page routing of
+The hero is the illustrated coin (`assets/logos/loon8-logo-big.svg`) over the
+market tagline set in the brand face, then the walking guidance and the market
+line. The market record sets the tagline, the market line and the disclosures;
+an empty tagline falls back to the brand name. The app has no page routing of
 its own: "Open an account" and "Sign in" hand off to the customer app.
 
 ## 6. What is deliberately absent

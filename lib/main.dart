@@ -72,7 +72,11 @@ class _BankStageState extends State<BankStage> {
   final PerspectiveCamera _camera = PerspectiveCamera(
     fovRadiansY: kDefaultFov * math.pi / 180,
     position: vm.Vector3(kStartX, kStandingEye, kStartZ),
-    target: vm.Vector3(kStartX, kStandingEye, kStartZ - 10),
+    target: vm.Vector3(
+      kStartX + math.sin(kStartYaw) * 10,
+      kStandingEye + math.sin(kStartPitch) * 10,
+      kStartZ - math.cos(kStartYaw) * 10,
+    ),
     fovNear: 0.05,
     fovFar: 120,
   );

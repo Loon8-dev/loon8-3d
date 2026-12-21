@@ -55,8 +55,6 @@ class Hall {
       roughnessMap: 'chair_Roughness.jpg',
     ),
     'wall': _MatSpec(diffuse: 'wall_diffuse.jpg', emissive: 'wall_illuminate.jpg'),
-    // A Blender export can duplicate the wall material as `wall.001`.
-    'wall.001': _MatSpec(diffuse: 'wall_diffuse.jpg', emissive: 'wall_illuminate.jpg'),
     'plastic_gray': _MatSpec(diffuse: 'floor.jpg'),
     'Glass_for_screen_2': _MatSpec(diffuse: 'monitir.jpg', emissive: 'monitir.jpg'),
     'keyboard': _MatSpec(diffuse: 'Keyboard.jpg', emissive: 'Keyboard.jpg'),
@@ -77,8 +75,20 @@ class Hall {
   static const Set<String> _smoothMaterials = {
     'chair', 'metall', 'Chrome', 'plastic_white', 'plastic_white_2',
     'plastic_white_logo', 'plastic_blue', 'plastic_blue_2', 'glass',
-    'Glass_for_screen_2', 'wall', 'wall.001',
+    'Glass_for_screen_2', 'wall',
   };
+
+  /// The material family: a Blender export duplicates a material per mesh as
+  /// `wall.001`, `chair.002` and so on, and every duplicate is the same
+  /// surface. Dressing by family binds the same textures and smoothing to
+  /// both halves of the hall.
+  static String _materialFamily(String name) {
+    final dot = name.lastIndexOf('.');
+    if (dot <= 0) return name;
+    final tail = name.substring(dot + 1);
+    if (tail.isEmpty || int.tryParse(tail) == null) return name;
+    return name.substring(0, dot);
+  }
 
   /// Nothing in the model is hidden: the desks, the chairs, the island and
   /// the room are the model's own. Empty, kept so a node can be hidden here
@@ -236,8 +246,9 @@ class Hall {
       final mesh = node.mesh!;
       for (final prim in mesh.primitives) {
         final mat = prim.material;
-        final name = mat.name;
-        if (name.isEmpty) continue;
+        final raw = mat.name;
+        if (raw.isEmpty) continue;
+        final name = _materialFamily(raw);
 
         // Creased normals on the sculpted / smooth surfaces.
         if (_smoothMaterials.contains(name)) {

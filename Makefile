@@ -19,12 +19,14 @@ APP_URL ?=
 APP_STORE_URL ?=
 
 # Market data is deployment data: pass the records in LOON8_MARKETS, or set
-# them once in the environment of the shell that runs make.
+# them once in the environment of the shell that runs make. The records are a
+# JSON list, so the value is shell-quoted and never word-split by the recipe.
+squote = $(subst ','\'',$(1))
 DEFINES = \
-	--dart-define=LOON8_MARKETS=$(LOON8_MARKETS) \
-	--dart-define=LOON8_MARKET=$(or $(LOON8_MARKET),ca) \
-	--dart-define=LOON8_APP_URL=$(APP_URL) \
-	--dart-define=LOON8_APP_STORE_URL=$(APP_STORE_URL)
+        --dart-define=LOON8_MARKETS='$(call squote,$(LOON8_MARKETS))' \
+        --dart-define=LOON8_MARKET=$(or $(LOON8_MARKET),ca) \
+        --dart-define=LOON8_APP_URL='$(call squote,$(APP_URL))' \
+        --dart-define=LOON8_APP_STORE_URL='$(call squote,$(APP_STORE_URL))'
 
 .PHONY: help pub-get analyze test format format-check brand grid web build-web \
         run-web android apk clean
@@ -52,6 +54,9 @@ check: analyze test ## Analyze, then test
 
 brand: ## Re-render the Loon8 launcher and app icons from the bundled mark
 	python3 tool/brand_icons.py
+
+grid: ## Measure the walk collision grid from the model (prints rows for lib/stations.dart)
+	$(BLENDER) -b --factory-startup -P tool/walk_grid.py -- assets/models/bank.glb
 
 web: ## Build the web bundle into build/web
 	flutter build web --release $(DEFINES) --build-name=$(VERSION)

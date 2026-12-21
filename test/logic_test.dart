@@ -68,8 +68,8 @@ void main() {
 
     test('the lobby and desks stand at the hall entrance', () {
       final lobby = all.first;
-      expect(lobby.pose.viewX, 1.25);
-      expect(lobby.pose.viewZ, 10.4);
+      expect(lobby.pose.viewX, kStartX);
+      expect(lobby.pose.viewZ, kStartZ);
       expect(lobby.pose.eye, 1.62);
       expect(lobby.pose.fov, 58);
     });
@@ -101,13 +101,16 @@ void main() {
   });
 
   group('walk controller', () {
-    test('starts in the lobby facing -Z at standing height', () {
+    test('starts in the lobby at the model User marker facing the desks', () {
       final w = WalkController(stations: all);
       expect(w.player.x, kStartX);
       expect(w.player.z, kStartZ);
       expect(w.player.yaw, kStartYaw);
       expect(w.player.eye, kStandingEye);
       expect(w.player.fov, kDefaultFov);
+      // The lobby aim is Help on the left and the Personal desk on the right.
+      expect(w.player.yaw, closeTo(all.first.pose.yaw, 1e-9));
+      expect(w.player.pitch, closeTo(all.first.pose.pitch, 1e-9));
     });
 
     test('goTo sets the target to the station pose and eases there', () {
@@ -168,12 +171,22 @@ void main() {
     test('walking steps forward and slides on the grid', () {
       final w = WalkController(stations: all);
       w.walkStep(0.5);
-      // Facing -Z at the lobby start: the target steps toward the island.
-      expect(w.target.z, lessThan(kStartZ));
+      // Facing the desks: the target steps 0.5 m along the gaze direction.
+      double moved() => math.sqrt(
+            math.pow(w.target.x - kStartX, 2) +
+                math.pow(w.target.z - kStartZ, 2),
+          );
+      expect(moved(), closeTo(0.5, 1e-6));
       for (var i = 0; i < 120; i++) {
         w.tick(1 / 60);
       }
-      expect(w.player.z, lessThan(kStartZ - 0.2));
+      expect(
+        math.sqrt(
+          math.pow(w.player.x - kStartX, 2) +
+              math.pow(w.player.z - kStartZ, 2),
+        ),
+        greaterThan(0.2),
+      );
     });
 
     test('nearestStation selects desks and Help only, within range', () {

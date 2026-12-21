@@ -11,11 +11,15 @@ import 'dart:math' as math;
 
 import 'stations.dart';
 
-/// Where the visitor starts: in the Lobby, facing the reception island.
-const double kStartX = 1.2;
-const double kStartZ = 10.4;
-const double kStartYaw = 0;
-const double kStartPitch = -0.02;
+/// Where the visitor starts: on the model's own `User` marker, with the
+/// Lobby facing Help and the Personal desk. The marker is an empty in
+/// `bank.glb`; its floor position is (x -6.60, z -4.92), and the focus in
+/// `lib/stations.dart` is the midpoint between the Help desk and the
+/// Personal desk.
+const double kStartX = kLobbyViewX;
+const double kStartZ = kLobbyViewZ;
+const double kStartYaw = 2.2762887268119316;
+const double kStartPitch = -0.03828108201706898;
 
 /// Standing eye height and the wide default field of view. A product card
 /// zoom lowers the eye and narrows the fov; any manual move restores both.

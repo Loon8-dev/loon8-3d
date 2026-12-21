@@ -175,7 +175,8 @@ class _HudBar extends StatelessWidget {
   }
 }
 
-/// The hero: the tagline, the guidance and the market line.
+/// The hero: the illustrated coin, the market tagline, the guidance and the
+/// market line.
 class _Hero extends StatelessWidget {
   const _Hero({required this.controller});
   final BankController controller;
@@ -203,12 +204,13 @@ class _Hero extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              // The illustrated coin, as on the public site's hero.
               SvgPicture.asset(
-                'assets/logos/loon8-logo-small.svg',
-                width: 112,
-                semanticsLabel: '',
+                'assets/logos/loon8-logo-big.svg',
+                width: 168,
+                semanticsLabel: 'Loon8',
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 16),
               ShaderMask(
                 shaderCallback: (bounds) => const LinearGradient(
                   colors: [kGoldDim, kGold],
