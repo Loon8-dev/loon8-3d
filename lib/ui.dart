@@ -123,15 +123,16 @@ class _HudBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
     return Positioned(
       left: 0,
       right: 0,
       top: 0,
       child: Container(
         padding: EdgeInsets.fromLTRB(
-          20,
+          narrow ? 12 : 20,
           8 + MediaQuery.paddingOf(context).top,
-          20,
+          narrow ? 12 : 20,
           10,
         ),
         decoration: BoxDecoration(
@@ -140,29 +141,35 @@ class _HudBar extends StatelessWidget {
         ),
         child: Row(
           children: [
-            // The Loon8 wordmark.
-            SvgPicture.asset(
-              'assets/logos/loon8-logo.svg',
-              width: 104,
-              semanticsLabel: 'Loon8',
-            ),
-            const Spacer(),
-            Flexible(
+            // The Loon8 wordmark: the site hides its links on a narrow
+            // screen; the app drops the wordmark and keeps the actions.
+            if (!narrow) ...[
+              SvgPicture.asset(
+                'assets/logos/loon8-logo.svg',
+                width: 104,
+                semanticsLabel: 'Loon8',
+              ),
+              const SizedBox(width: 12),
+            ],
+            Expanded(
               child: Wrap(
-                spacing: 10,
+                spacing: narrow ? 6 : 10,
                 runSpacing: 6,
-                alignment: WrapAlignment.end,
+                alignment: narrow ? WrapAlignment.center : WrapAlignment.end,
                 children: [
                   _GhostButton(
                     label: 'Ask the concierge',
+                    dense: narrow,
                     onTap: () => c.toggleConcierge(),
                   ),
                   _GhostButton(
                     label: c.textMode ? 'Enter the bank' : 'Read as text',
+                    dense: narrow,
                     onTap: () => c.toggleTextMode(),
                   ),
                   _PrimaryButton(
                     label: 'Open an account',
+                    dense: narrow,
                     onTap: () => _openAccount(context),
                   ),
                 ],
@@ -184,10 +191,19 @@ class _Hero extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = controller;
+    final narrow = MediaQuery.sizeOf(context).width < 600;
+    final touch = MediaQuery.sizeOf(context).shortestSide < 700 ||
+        defaultTargetPlatform == TargetPlatform.android ||
+        defaultTargetPlatform == TargetPlatform.iOS;
     return Positioned.fill(
       child: IgnorePointer(
         child: Container(
-          padding: EdgeInsets.fromLTRB(24, 100 + MediaQuery.paddingOf(context).top, 24, 0),
+          padding: EdgeInsets.fromLTRB(
+            narrow ? 16 : 24,
+            (narrow ? 78 : 100) + MediaQuery.paddingOf(context).top,
+            narrow ? 16 : 24,
+            0,
+          ),
           decoration: BoxDecoration(
             gradient: LinearGradient(
               begin: Alignment.topCenter,
@@ -207,7 +223,7 @@ class _Hero extends StatelessWidget {
               // The illustrated coin, as on the public site's hero.
               SvgPicture.asset(
                 'assets/logos/loon8-logo-big.svg',
-                width: 168,
+                width: narrow ? 132 : 168,
                 semanticsLabel: 'Loon8',
               ),
               const SizedBox(height: 16),
@@ -218,22 +234,29 @@ class _Hero extends StatelessWidget {
                 child: Text(
                   c.market.heroTitle,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: kBrandFont,
                     fontWeight: FontWeight.w600,
-                    fontSize: 44,
+                    fontSize: narrow ? 36 : 44,
                     height: 1.03,
                     letterSpacing: -0.9,
-                    color: Color(0xFFFFFFFF),
+                    color: const Color(0xFFFFFFFF),
                   ),
                 ),
               ),
               const SizedBox(height: 14),
-              const Text(
-                'Drag to look. Scroll, or hold W, to walk forward. Walk up to '
-                'a desk to see its products.',
+              Text(
+                touch
+                    ? 'Drag to look. Hold Walk forward to move. Walk up to '
+                        'a desk to see its products.'
+                    : 'Drag to look. Scroll, or hold W, to walk forward. '
+                        'Walk up to a desk to see its products.',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: kTextSoft, fontSize: 16, height: 1.5),
+                style: TextStyle(
+                  color: kTextSoft,
+                  fontSize: narrow ? 14 : 16,
+                  height: 1.5,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
@@ -870,9 +893,14 @@ class _Guide extends StatelessWidget {
 
 /// A pill button with the brand gold gradient.
 class _PrimaryButton extends StatelessWidget {
-  const _PrimaryButton({required this.label, required this.onTap});
+  const _PrimaryButton({
+    required this.label,
+    required this.onTap,
+    this.dense = false,
+  });
   final String label;
   final VoidCallback onTap;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -894,13 +922,16 @@ class _PrimaryButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(999),
             onTap: onTap,
             child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
+              padding: EdgeInsets.symmetric(
+                horizontal: dense ? 12 : 18,
+                vertical: dense ? 8 : 10,
+              ),
               child: Text(
                 label,
-                style: const TextStyle(
-                  color: Color(0xFF241A04),
+                style: TextStyle(
+                  color: const Color(0xFF241A04),
                   fontWeight: FontWeight.w600,
-                  fontSize: 14,
+                  fontSize: dense ? 12 : 14,
                 ),
               ),
             ),
@@ -913,9 +944,14 @@ class _PrimaryButton extends StatelessWidget {
 
 /// A translucent outline button.
 class _GhostButton extends StatelessWidget {
-  const _GhostButton({required this.label, required this.onTap});
+  const _GhostButton({
+    required this.label,
+    required this.onTap,
+    this.dense = false,
+  });
   final String label;
   final VoidCallback onTap;
+  final bool dense;
 
   @override
   Widget build(BuildContext context) {
@@ -931,13 +967,16 @@ class _GhostButton extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: EdgeInsets.symmetric(
+              horizontal: dense ? 10 : 16,
+              vertical: dense ? 8 : 10,
+            ),
             child: Text(
               label,
-              style: const TextStyle(
+              style: TextStyle(
                 color: kText,
                 fontWeight: FontWeight.w600,
-                fontSize: 14,
+                fontSize: dense ? 12 : 14,
               ),
             ),
           ),
