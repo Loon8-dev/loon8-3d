@@ -4,7 +4,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The Loon8 3D palette: warm paper, pale sky, deep ink and the brand gold,
-// matching the public site and the walkable web build. See DESIGN.md 2.
+// matching the public site. See DESIGN.md 2.
 
 import 'dart:ui' show Color;
 

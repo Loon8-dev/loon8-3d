@@ -233,7 +233,7 @@ class _BankStageState extends State<BankStage> {
       onPointerUp: (e) => _onPointerUp(e, size),
       onPointerCancel: (_) => _down = false,
       onPointerSignal: (e) {
-        // Wheel steps forward/back, matching the web build.
+        // Wheel steps forward/back.
         if (e is PointerScrollEvent) {
           c.walkStep(e.scrollDelta.dy > 0 ? 0.7 : -0.7);
         }

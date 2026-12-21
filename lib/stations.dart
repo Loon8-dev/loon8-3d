@@ -6,8 +6,8 @@
 // The guide: every place in the walkable bank, its copy, its facts and the
 // camera pose that frames it. The room panel is built from these records and
 // the concierge answers from the same text, so the walk and the words cannot
-// say different things. The copy matches the web build and the market data
-// is substituted at build time by the platform or passed in at runtime.
+// say different things. The copy matches the public site and the market
+// data is substituted at build time by the platform or passed in at runtime.
 
 import 'dart:math' as math;
 

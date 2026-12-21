@@ -1,10 +1,9 @@
 # loon8-3d
 
 The Loon8 bank as a place you walk into, as a native Flutter app on
-`flutter_scene`. It is the native counterpart of `loon8-w3d` (the three.js
-web build): the same futuristic branch interior, the same two consulting
-desks with their product cards, the same guide, menu tree and concierge -
-running on the GPU in Flutter, on Android, iOS, web, macOS, Windows and Linux.
+`flutter_scene`: a futuristic branch interior with the two consulting desks
+and their product cards, a guide, a menu tree and a concierge - running on
+the GPU in Flutter, on Android, iOS, web, macOS, Windows and Linux.
 
 ## What it is
 
@@ -28,7 +27,7 @@ tagline, the room panel, the place chips, the touch walk controls, the
 concierge and the text guide, with semantics for screen readers. The whole
 bank is also written out in the guide, reachable from "Read as text".
 
-## What is ported from loon8-w3d
+## What the hall is built from
 
 - The hall model (`assets/models/bank.glb`) with its photographed textures
   (`assets/banktex/`), bound by material name and tiled where the UVs run
@@ -83,7 +82,7 @@ LOON8_MARKET=ca make web
 
 Native targets render through Flutter GPU (enabled in each platform runner
 and manifest in this repository) and need Flutter 3.47.6+, which is what
-`flutter_scene` requires. The web build needs no flags: `flutter_scene` ships
+`flutter_scene` requires. The web target needs no flags: `flutter_scene` ships
 its own WebGL2 backend.
 
 ## Layout

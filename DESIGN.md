@@ -4,8 +4,7 @@
 
 The Loon8 bank as a native Flutter app: a 3D hall rendered with `flutter_scene`
 on Flutter GPU, with the guide, menu tree and concierge as real Flutter
-widgets over it. It is the native counterpart of `loon8-w3d` (three.js) and
-the native companion of `loon8-app` (the customer app).
+widgets over it. It is the native companion of `loon8-app`, the customer app.
 
 ## 2. Shape
 

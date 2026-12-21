@@ -6,8 +6,7 @@
 // The walkable Loon8 bank, native Flutter: the futuristic branch interior
 // (glTF, with its photographed textures bound by material name), the two
 // consulting desks in the south bays with their product cards, the entrance
-// and wall signs, the collision grid and the card focus/pick. Native Flutter
-// replacement for loon8-w3d's three.js scene. See DESIGN.md 2.
+// and wall signs, the collision grid and the card focus/pick. See DESIGN.md 2.
 
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -343,9 +342,9 @@ class Hall {
     }
   }
 
-  /// Recompute creased normals at 60 degrees, replicating three.js
-  /// toCreasedNormals. The model's positions are in metres already (the
-  /// importer dequantized KHR_mesh_quantization), so the hash is fine.
+  /// Recompute creased normals at 60 degrees: every edge sharper than the
+  /// threshold is averaged into one smooth normal. The model's positions are
+  /// in metres already (the importer dequantized KHR_mesh_quantization).
   Future<Geometry> _smoothGeometry(Geometry geometry) async {
     if (!geometry.isReadable) return geometry;
     final data = geometry.extractMeshData();
@@ -369,7 +368,7 @@ class Hall {
       final ax = positions[a * 3], ay = positions[a * 3 + 1], az = positions[a * 3 + 2];
       final bx = positions[b * 3], by = positions[b * 3 + 1], bz = positions[b * 3 + 2];
       final cx = positions[c * 3], cy = positions[c * 3 + 1], cz = positions[c * 3 + 2];
-      // cross(c - b, a - b), normalized: the three.js toCreasedNormals order.
+      // cross(c - b, a - b), normalized to the face normal.
       var nx = (cx - bx) * (ay - by) - (cy - by) * (az - bz);
       var ny = (cz - bz) * (ax - bx) - (cx - bx) * (az - bz);
       var nz = (cx - bx) * (ay - by) - (cy - by) * (ax - bx);

@@ -5,7 +5,7 @@
 //
 // The Loon8 3D overlay: the head-up bar, the hero, the room panel, the place
 // chips, the walk controls, the concierge and the text guide. Real Flutter
-// widgets over the 3D view, with semantics, matching the walkable web build's
+// widgets over the 3D view, with semantics, matching the public site's
 // layout and palette. See DESIGN.md 2 and 3.
 
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;

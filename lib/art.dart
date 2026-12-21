@@ -174,7 +174,7 @@ Future<void> prepareLogoArt() async {
 
 /// Paints a Loon8 card face onto a [width] x [height] RGBA canvas and returns
 /// it as a texture. [kind] is `earn`, `equity` or `business`. The drawing
-/// matches the public site's CSS card, ported from the web build.
+/// matches the public site's CSS card.
 Future<Texture2D> cardFaceTexture(String kind, {int width = 1024}) async {
   final p = CardPalette.forKind(kind);
   final w = width.toDouble();
@@ -374,7 +374,7 @@ Future<Texture2D> signTexture(
   final w = cw.toDouble();
   final h = ch.toDouble();
 
-  // Fit the text to the canvas, the same shrink loop as the web build.
+  // Fit the text to the canvas: shrink the size until it fits.
   var size = (h * 0.74).floor().toDouble();
   final maxW = w * 0.94;
   for (;;) {
