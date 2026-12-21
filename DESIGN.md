@@ -85,6 +85,11 @@ line. The market record sets the tagline, the market line and the disclosures;
 an empty tagline falls back to the brand name. The app has no page routing of
 its own: "Open an account" and "Sign in" hand off to the customer app.
 
+On a narrow screen (under 600 px) the head-up bar drops the wordmark, as the
+public site hides its links, and sets the three actions densely in one row;
+the hero lowers its top inset, sizes the coin and tagline down, and the
+guidance names the touch walk button instead of the keyboard.
+
 ## 6. What is deliberately absent
 
 - No backend calls, no analytics, no tracking, no account creation.
