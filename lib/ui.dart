@@ -681,11 +681,11 @@ class _ConciergePanel extends StatelessWidget {
                     ],
                   ),
                   const SizedBox(height: 10),
-                  Text(
+                  const Text(
                     'The concierge walks you to what this site already says. '
                     "It never calculates a limit: your figure comes from "
                     "today's letter in the app.",
-                    style: const TextStyle(color: kTextDim, fontSize: 12, height: 1.5),
+                    style: TextStyle(color: kTextDim, fontSize: 12, height: 1.5),
                   ),
                 ],
               ),

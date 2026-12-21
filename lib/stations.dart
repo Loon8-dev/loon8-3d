@@ -106,7 +106,7 @@ List<Station> buildStations({
         'Loon8 in $market - purchases and balances are kept in $currency. '
             '$disclosures',
       ],
-      facts: const [],
+      facts: [],
       pose: const Pose(
         viewX: 1.25,
         viewZ: 10.4,
@@ -115,7 +115,7 @@ List<Station> buildStations({
         focusZ: 2.0,
       ),
     ),
-    Station(
+    const Station(
       id: 'personal-banking',
       eyebrow: 'Personal Banking',
       short: 'Personal Banking',
@@ -126,7 +126,7 @@ List<Station> buildStations({
             'card, each set out on the desk. One conversation, one person, your '
             'account.',
       ],
-      facts: const [
+      facts: [
         Fact(
           'Earn',
           'An everyday consumer account kept near zero, carried by its own '
@@ -145,7 +145,7 @@ List<Station> buildStations({
               'before you spend a cent.',
         ),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: -3.74,
         viewZ: 6.4,
         focusX: -3.74,
@@ -153,7 +153,7 @@ List<Station> buildStations({
         focusZ: 9.15,
       ),
     ),
-    Station(
+    const Station(
       id: 'business-banking',
       eyebrow: 'Business Banking',
       short: 'Business Banking',
@@ -166,7 +166,7 @@ List<Station> buildStations({
             "from the business's own lowest-yielding place, and its cash keeps "
             'working.',
       ],
-      facts: const [
+      facts: [
         Fact(
           'Business Earn',
           'A business account kept near zero, carried by its own debit card.',
@@ -182,7 +182,7 @@ List<Station> buildStations({
               'not set up.',
         ),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: 4.27,
         viewZ: 6.4,
         focusX: 4.27,
@@ -190,7 +190,7 @@ List<Station> buildStations({
         focusZ: 9.15,
       ),
     ),
-    Station(
+    const Station(
       id: 'earn',
       eyebrow: 'Personal - debit card',
       short: 'Earn',
@@ -206,7 +206,7 @@ List<Station> buildStations({
             'debit are one batch: both land, or neither does. Nothing is sold '
             'at the checkout.',
       ],
-      facts: const [
+      facts: [
         Fact('Account', 'An everyday consumer account, kept near zero.'),
         Fact(
           'Card',
@@ -230,7 +230,7 @@ List<Station> buildStations({
               'till.',
         ),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: -4.18,
         viewZ: 7.2,
         eye: 0.98,
@@ -240,7 +240,7 @@ List<Station> buildStations({
         focusZ: 9.23,
       ),
     ),
-    Station(
+    const Station(
       id: 'equity',
       eyebrow: 'Personal - credit card',
       short: 'Equity',
@@ -257,7 +257,7 @@ List<Station> buildStations({
             'a price we cannot confirm today contributes zero rather than its '
             'last known value.',
       ],
-      facts: const [
+      facts: [
         Fact(
           'Value counted',
           '1,000,000.00 - home value at the cautious end of the appraisal',
@@ -281,7 +281,7 @@ List<Station> buildStations({
         ),
         Fact('Not', 'A debit account, and not the price of the house.'),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: -3.55,
         viewZ: 7.2,
         eye: 0.98,
@@ -291,7 +291,7 @@ List<Station> buildStations({
         focusZ: 9.23,
       ),
     ),
-    Station(
+    const Station(
       id: 'business-earn',
       eyebrow: 'Business - debit card',
       short: 'Business Earn',
@@ -306,7 +306,7 @@ List<Station> buildStations({
             'corporate sweep account: the business is the account holder, and '
             'nothing moves that the business did not set up.',
       ],
-      facts: const [
+      facts: [
         Fact('Account', 'A business account kept near zero.'),
         Fact('Card', 'Its own debit card on that account.'),
         Fact(
@@ -318,7 +318,7 @@ List<Station> buildStations({
           'The account holder is a business, nothing else.',
         ),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: 4.27,
         viewZ: 7.2,
         eye: 0.98,
@@ -328,13 +328,13 @@ List<Station> buildStations({
         focusZ: 9.23,
       ),
     ),
-    Station(
+    const Station(
       id: 'help',
       eyebrow: 'Help',
       short: 'Help',
       title: 'Questions, and where to ask them.',
-      paragraphs: const [],
-      facts: const [
+      paragraphs: [],
+      facts: [
         Fact(
           'If my assets fall in value, do I owe the difference?',
           'No. Your limit is recomputed the next day from what the assets are '
@@ -358,7 +358,7 @@ List<Station> buildStations({
               'contact line; this site exists to show the product.',
         ),
       ],
-      pose: const Pose(
+      pose: Pose(
         viewX: 1.45,
         viewZ: 1.4,
         focusX: 1.5,
@@ -366,7 +366,7 @@ List<Station> buildStations({
         focusZ: -2.0,
       ),
     ),
-    Station(
+    const Station(
       id: 'open-account',
       eyebrow: 'Open an account',
       short: 'Open an account',
@@ -375,8 +375,8 @@ List<Station> buildStations({
         'Bring the assets you already own. We will show you your limit before '
             'you spend a cent.',
       ],
-      facts: const [],
-      pose: const Pose(
+      facts: [],
+      pose: Pose(
         viewX: 1.25,
         viewZ: 8.8,
         focusX: 0.6,

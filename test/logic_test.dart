@@ -24,7 +24,7 @@ List<Station> stations(MarketData market) => buildStations(
     );
 
 void main() {
-  final market = MarketData(
+  const market = MarketData(
     code: 'ca',
     name: 'Canada',
     currency: 'CAD',

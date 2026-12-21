@@ -170,10 +170,14 @@ class Hall {
         width: p[2],
         height: p[3],
       );
+      // The panel lies in the node's local XY plane and emits along local -Z,
+      // so aim it straight down: a straight-down lookAt needs an up vector
+      // parallel to the floor (Z), not +Y.
       final node = Node(name: 'ceilingLight')
         ..localTransform = Node.lookAtTransform(
           vm.Vector3(p[0], 4.05, p[1]),
           vm.Vector3(p[0], 0, p[1]),
+          up: vm.Vector3(0, 0, -1),
         )
         ..addComponent(RectAreaLightComponent(light));
       scene.add(node);
